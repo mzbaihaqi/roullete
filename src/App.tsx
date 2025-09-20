@@ -94,7 +94,12 @@ function App() {
     }
 
     setWinner(null); // tutup popup
-    refetch(); // fetch ulang data setelah klik OK
+    // kasih jeda 2 detik sebelum refetch
+    setTimeout(() => {
+      refetch();
+      console.log("Refetched fixedPrize:", fixedPrize);
+      
+    }, 5000);
   };
 
   // if (locked) {
