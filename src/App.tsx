@@ -59,7 +59,7 @@ function App() {
     .filter((line) => line.length > 0)
     .map((option) => ({ option }));
 
-    const backgroundColors = prizes.map(() => getRandomColor());
+  const backgroundColors = prizes.map(() => getRandomColor());
 
   const handleSpinClick = () => {
     if (!fixedPrize) {
@@ -122,7 +122,7 @@ function App() {
       <textarea
         value={prizesInput}
         onChange={(e) => setPrizesInput(e.target.value)}
-        placeholder="Masukkan hadiah, pisahkan dengan Enter"
+        placeholder="Ketik disini"
         className="border-2 text-xl px-3 py-2 rounded w-64 h-40 border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none text-white"
         spellCheck={false}
       />
