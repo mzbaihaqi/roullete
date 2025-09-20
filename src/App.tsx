@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback } from "react";
 import "./App.css";
 import { Wheel } from "react-custom-roulette";
 
-// Hook untuk ambil data hadiah fixed dari Google Sheet
+// Hook ambil data dari Google Sheet
 function useFixedPrize(sheetId: string, apiKey: string) {
   const [fixedPrize, setFixedPrize] = useState<string | null>(null);
 
@@ -31,6 +31,15 @@ function useFixedPrize(sheetId: string, apiKey: string) {
   return { fixedPrize, refetch: fetchData };
 }
 
+function getRandomColor() {
+  const letters = "0123456789ABCDEF";
+  let color = "#";
+  for (let i = 0; i < 6; i++) {
+    color += letters[Math.floor(Math.random() * 16)];
+  }
+  return color;
+}
+
 function App() {
   const SHEET_ID = "1-H58WXJQHkCdxpjkyBn2tyT25jTiMJ3bb3wM2JViN7s";
   const API_KEY = "AIzaSyD8COwpSbFUlxKi2Fel_gpxuXhmtC6Q824";
@@ -40,34 +49,28 @@ function App() {
   const [prizeNumber, setPrizeNumber] = useState(0);
   const [winner, setWinner] = useState<string | null>(null);
 
-  // State untuk input hadiah (textarea) → kosong dari awal
+  // State untuk input hadiah
   const [prizesInput, setPrizesInput] = useState("");
 
-  // pecah input jadi array hadiah
+  // daftar hadiah
   const prizes = prizesInput
     .split("\n")
     .map((line) => line.trim())
     .filter((line) => line.length > 0)
     .map((option) => ({ option }));
 
-  // warna dasar untuk roda
-  const baseColors = ["#ef4444", "#22c55e", "#3b82f6", "#eab308"]; // R, G, B, Y
-  const backgroundColors = prizes.map(
-    (_, i) => baseColors[i % baseColors.length]
-  );
+    const backgroundColors = prizes.map(() => getRandomColor());
 
   const handleSpinClick = () => {
     if (!fixedPrize) {
       alert("Belum ada hadiah dari master data!");
       return;
     }
-
     if (prizes.length === 0) {
       alert("Daftar hadiah masih kosong!");
       return;
     }
 
-    // cari index hadiah sesuai value dari master
     const forcedIndex = prizes.findIndex(
       (p) => p.option.toUpperCase() === fixedPrize
     );
@@ -81,9 +84,13 @@ function App() {
     setMustSpin(true);
   };
 
+  const handleClosePopup = () => {
+    setWinner(null); // tutup popup
+    refetch(); // fetch ulang data setelah klik OK
+  };
+
   return (
-    <div className="h-screen flex flex-col justify-center items-center gap-6">
-      {/* render roda hanya jika ada data hadiah */}
+    <div className="h-screen bg-gray-950 flex flex-col justify-center items-center gap-6 relative">
       {prizes.length > 0 && (
         <Wheel
           mustStartSpinning={mustSpin}
@@ -94,37 +101,47 @@ function App() {
           radiusLineWidth={0}
           innerRadius={20}
           backgroundColors={backgroundColors}
-          textColors={["#000000"]}
+          textColors={["#FFFFFF"]}
+          fontSize={38}
           onStopSpinning={() => {
             setMustSpin(false);
-            const result = prizes[prizeNumber].option;
-            setWinner(result);
-
-            // popup hasil
-            alert(`🎯 Hasil: ${result}`);
-
-            // fetch ulang data setelah klik OK
-            refetch();
+            setWinner(prizes[prizeNumber].option);
           }}
         />
       )}
+
+      <button
+        onClick={handleSpinClick}
+        className="px-6 py-2 hover:cursor-pointer bg-red-600 text-white rounded-lg shadow-md hover:bg-red-700"
+        disabled={mustSpin || prizes.length === 0}
+      >
+        Spin
+      </button>
 
       {/* Textarea untuk input hadiah */}
       <textarea
         value={prizesInput}
         onChange={(e) => setPrizesInput(e.target.value)}
         placeholder="Masukkan hadiah, pisahkan dengan Enter"
-        className="border px-3 py-2 rounded w-64 h-32"
+        className="border-2 text-xl px-3 py-2 rounded w-64 h-40 border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none text-white"
         spellCheck={false}
       />
 
-      <button
-        onClick={handleSpinClick}
-        className="px-6 py-2 bg-blue-600 text-white rounded-lg shadow-md hover:bg-blue-700"
-        disabled={mustSpin || prizes.length === 0}
-      >
-        Spin sesuai Master
-      </button>
+      {/* Popup custom */}
+      {winner && (
+        <div className="absolute z-50 inset-0 bg-black/50 flex items-center justify-center">
+          <div className="bg-gray-800 w-[400px] h-[400px] flex flex-col justify-between items-center p-6 rounded-xl shadow-lg">
+            <div className="" />
+            <p className="text-7xl text-white font-bold mb-6">{winner}</p>
+            <button
+              onClick={handleClosePopup}
+              className="px-6 py-2 bg-green-600 text-white rounded-lg shadow hover:bg-green-700"
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
