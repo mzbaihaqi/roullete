@@ -81,7 +81,16 @@ function App() {
   };
 
   return (
-    <div className="h-screen bg-gray-950 flex flex-col justify-center items-center gap-6 relative">
+    <div className="h-screen flex flex-col justify-center items-center gap-6 relative">
+      {/* <h1 className="text-8xl text-clip bg-gradient-to-l from-gray-400 to-white font-bold">VIPBET99</h1> */}
+      <div
+        className="absolute inset-0 bg-cover bg-center -z-30"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1604871000636-074fa5117945?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')",
+        }}
+      />
+      <div className="absolute inset-0 bg-black/70 -z-30" />{" "}
       {prizes.length > 0 && (
         <Wheel
           mustStartSpinning={mustSpin}
@@ -100,7 +109,6 @@ function App() {
           }}
         />
       )}
-
       <button
         onClick={handleSpinClick}
         className="px-6 py-2 hover:cursor-pointer bg-red-600 text-white rounded-lg shadow-md hover:bg-red-700"
@@ -108,7 +116,6 @@ function App() {
       >
         Spin
       </button>
-
       {/* Textarea untuk input hadiah */}
       <textarea
         value={prizesInput}
@@ -117,7 +124,6 @@ function App() {
         className="border-2 text-xl px-3 py-2 rounded w-64 h-40 border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none text-white"
         spellCheck={false}
       />
-
       {/* Popup custom */}
       {winner && (
         <div className="absolute z-50 inset-0 bg-black/50 flex items-center justify-center">
