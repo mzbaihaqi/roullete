@@ -122,7 +122,7 @@ function App() {
           mustStartSpinning={mustSpin}
           prizeNumber={prizeNumber}
           data={prizes}
-          spinDuration={10}
+          spinDuration={0.5}
           outerBorderWidth={0}
           radiusLineWidth={0}
           innerRadius={20}
