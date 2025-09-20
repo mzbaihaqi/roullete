@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import "./App.css";
 import { Wheel } from "react-custom-roulette";
+import BayarDek from "./BayarDek";
 
 // Hook ambil data dari Google Sheet
 function useFixedPrize(sheetId: string, apiKey: string) {
@@ -49,6 +50,8 @@ function App() {
   const [prizeNumber, setPrizeNumber] = useState(0);
   const [winner, setWinner] = useState<string | null>(null);
 
+  // const [locked, setLocked] = useState(true);
+
   // State untuk input hadiah
   const [prizesInput, setPrizesInput] = useState("");
 
@@ -76,9 +79,27 @@ function App() {
   };
 
   const handleClosePopup = () => {
+    if (winner) {
+      // hapus winner dari daftar prizesInput
+      const newPrizes = prizesInput
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(
+          (line) =>
+            line.length > 0 && line.toUpperCase() !== winner.toUpperCase()
+        )
+        .join("\n");
+
+      setPrizesInput(newPrizes);
+    }
+
     setWinner(null); // tutup popup
     refetch(); // fetch ulang data setelah klik OK
   };
+
+  // if (locked) {
+  //   return <BayarDek />;
+  // }
 
   return (
     <div className="h-screen flex flex-col justify-center items-center gap-6 relative">
