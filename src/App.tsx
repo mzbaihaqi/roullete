@@ -62,23 +62,14 @@ function App() {
   const backgroundColors = prizes.map(() => getRandomColor());
 
   const handleSpinClick = () => {
-    if (!fixedPrize) {
-      alert("Belum ada hadiah dari master data!");
-      return;
-    }
-    if (prizes.length === 0) {
-      alert("Daftar hadiah masih kosong!");
-      return;
-    }
+    if (!fixedPrize) return;
+    if (prizes.length === 0) return;
 
     const forcedIndex = prizes.findIndex(
       (p) => p.option.toUpperCase() === fixedPrize
     );
 
-    if (forcedIndex === -1) {
-      alert(`Hadiah ${fixedPrize} tidak ada di daftar!`);
-      return;
-    }
+    if (forcedIndex === -1) return;
 
     setPrizeNumber(forcedIndex);
     setMustSpin(true);
