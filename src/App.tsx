@@ -99,7 +99,7 @@ function App() {
       refetch();
       console.log("Refetched fixedPrize:", fixedPrize);
       
-    }, 5000);
+    }, 15000);
   };
 
   // if (locked) {
@@ -122,7 +122,7 @@ function App() {
           mustStartSpinning={mustSpin}
           prizeNumber={prizeNumber}
           data={prizes}
-          spinDuration={0.2}
+          spinDuration={10}
           outerBorderWidth={0}
           radiusLineWidth={0}
           innerRadius={20}
