@@ -1,5 +1,3 @@
-import React from "react";
-
 export default function BayarDek() {
   return (
     <div className="h-screen w-screen flex flex-col justify-center items-center gap-6 relative">
