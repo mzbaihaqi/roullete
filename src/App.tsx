@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import "./App.css";
 import { Wheel } from "react-custom-roulette";
-import BayarDek from "./BayarDek";
+// import BayarDek from "./BayarDek";
 
 // Hook ambil data dari Google Sheet
 function useFixedPrize(sheetId: string, apiKey: string) {
