@@ -101,7 +101,8 @@ function App() {
       
     }, 15000);
   };
-
+  
+  setLocked(true)
   if (locked) {
      return <BayarDek />;
   }
