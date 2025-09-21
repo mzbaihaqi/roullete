@@ -50,7 +50,7 @@ function App() {
   const [prizeNumber, setPrizeNumber] = useState(0);
   const [winner, setWinner] = useState<string | null>(null);
 
-  const [locked, setLocked] = useState(true);
+  const [locked] = useState(true);
 
   // State untuk input hadiah
   const [prizesInput, setPrizesInput] = useState("");
@@ -102,9 +102,8 @@ function App() {
     }, 15000);
   };
   
-  setLocked(true)
   if (locked) {
-     return <BayarDek />;
+    return <BayarDek />;
   }
 
   return (
