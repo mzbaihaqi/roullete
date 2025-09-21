@@ -50,7 +50,7 @@ function App() {
   const [prizeNumber, setPrizeNumber] = useState(0);
   const [winner, setWinner] = useState<string | null>(null);
 
-  const [locked] = useState(true);
+  const [locked] = useState(false);
 
   // State untuk input hadiah
   const [prizesInput, setPrizesInput] = useState("");
@@ -98,10 +98,9 @@ function App() {
     setTimeout(() => {
       refetch();
       console.log("Refetched fixedPrize:", fixedPrize);
-      
     }, 15000);
   };
-  
+
   if (locked) {
     return <BayarDek />;
   }
